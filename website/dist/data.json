@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The second-order prediction sigma^2 tr((H*)^-1)/2 matched the measured excess risk in 4 of 4 primary cells, 256 noise draws each, and the sealed decision rule gave supported overall.",
+   "display_values": [
+    "4",
+    "256"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Isotropic features: Q = 1.028 [1.005, 1.051] at mu = 0.1 and 1.042 [1.018, 1.065] at mu = 0.01.",
+   "display_values": [
+    "1.028",
+    "1.005",
+    "1.051",
+    "0.1",
+    "1.042",
+    "1.018",
+    "1.065",
+    "0.01"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Decaying spectrum: Q = 1.025 [1.002, 1.048] at mu = 0.1 and 1.021 [0.998, 1.044] at mu = 0.01.",
+   "display_values": [
+    "1.025",
+    "1.002",
+    "1.048",
+    "0.1",
+    "1.021",
+    "0.998",
+    "1.044",
+    "0.01"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "At mu = 0.01, measured excess risk divided by the paper's term d sigma^2/(2 mu) was 0.698 [0.682, 0.714] on isotropic features and 0.881 [0.861, 0.901] on the decaying spectrum.",
+   "display_values": [
+    "0.01",
+    "0.698",
+    "0.682",
+    "0.714",
+    "0.881",
+    "0.861",
+    "0.901"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "At mu = 0.1 the paper's term was close to tight: 0.979 [0.957, 1.001] isotropic and 0.991 [0.969, 1.013] decaying.",
+   "display_values": [
+    "0.1",
+    "0.979",
+    "0.957",
+    "1.001",
+    "0.991",
+    "0.969",
+    "1.013"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "0 of 24 datasets had a mean excess risk above the full Theorem 4.10 bound.",
+   "display_values": [
+    "0",
+    "24",
+    "4.10"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Per-draw correlation with z^T (H*)^-1 z/2 was at least 0.9999 in each primary cell, and GD ended within 4.1e-11 of the Newton solution.",
+   "display_values": [
+    "0.9999",
+    "4.1e-11"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "At mu = 0.001 (secondary) the quadratic prediction departs: Q = 1.293 [1.257, 1.330] isotropic and 1.109 [1.081, 1.136] decaying.",
+   "display_values": [
+    "0.001",
+    "1.293",
+    "1.257",
+    "1.330",
+    "1.109",
+    "1.081",
+    "1.136"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A separate validator recomputed every decision from the raw cells and passed 54 of 54 checks; it rejected 8 of 8 corrupted inputs.",
+   "display_values": [
+    "54",
+    "8"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun reproduced every raw per-draw value, interval and decision with 0 differences at 1e-6 relative.",
+   "display_values": [
+    "0",
+    "1e-6"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Setup: regularized logistic regression, n = 2000, d = 50, 4 datasets x 64 noise draws per cell.",
+   "display_values": [
+    "2000",
+    "50",
+    "4",
+    "64"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The Theorem C.13 certificate row was not recomputed.",
+   "display_values": [
+    "13"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Baseline: our separate numpy recomputation of the paper's Example 4.8 matched 7 of 7 printed numbers to the digits printed, including the iteration threshold N >= 1319 and delta(1) = 5.16e-8.",
+   "display_values": [
+    "4.8",
+    "7",
+    "1319",
+    "5.16e-8"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "id": "isotropic-mu-0.01",
+   "index": 0,
+   "spectrum": "isotropic",
+   "mu": "0.01",
+   "role": "primary",
+   "draws": "256",
+   "q": [
+    "1.042",
+    "1.018",
+    "1.065"
+   ],
+   "paper": [
+    "0.698",
+    "0.682",
+    "0.714"
+   ],
+   "bound_violations": "0",
+   "decision": "supported",
+   "claim_ids": [
+    "C2",
+    "C4"
+   ],
+   "evidence": "results/primary-1-a1/analysis.json#/cells/0"
+  },
+  {
+   "id": "isotropic-mu-0.1",
+   "index": 1,
+   "spectrum": "isotropic",
+   "mu": "0.1",
+   "role": "primary",
+   "draws": "256",
+   "q": [
+    "1.028",
+    "1.005",
+    "1.051"
+   ],
+   "paper": [
+    "0.979",
+    "0.957",
+    "1.001"
+   ],
+   "bound_violations": "0",
+   "decision": "supported",
+   "claim_ids": [
+    "C2",
+    "C5"
+   ],
+   "evidence": "results/primary-1-a1/analysis.json#/cells/1"
+  },
+  {
+   "id": "decaying-mu-0.01",
+   "index": 2,
+   "spectrum": "decaying",
+   "mu": "0.01",
+   "role": "primary",
+   "draws": "256",
+   "q": [
+    "1.021",
+    "0.998",
+    "1.044"
+   ],
+   "paper": [
+    "0.881",
+    "0.861",
+    "0.901"
+   ],
+   "bound_violations": "0",
+   "decision": "supported",
+   "claim_ids": [
+    "C3",
+    "C4"
+   ],
+   "evidence": "results/primary-1-a1/analysis.json#/cells/2"
+  },
+  {
+   "id": "decaying-mu-0.1",
+   "index": 3,
+   "spectrum": "decaying",
+   "mu": "0.1",
+   "role": "primary",
+   "draws": "256",
+   "q": [
+    "1.025",
+    "1.002",
+    "1.048"
+   ],
+   "paper": [
+    "0.991",
+    "0.969",
+    "1.013"
+   ],
+   "bound_violations": "0",
+   "decision": "supported",
+   "claim_ids": [
+    "C3",
+    "C5"
+   ],
+   "evidence": "results/primary-1-a1/analysis.json#/cells/3"
+  },
+  {
+   "id": "isotropic-mu-0.001",
+   "index": 4,
+   "spectrum": "isotropic",
+   "mu": "0.001",
+   "role": "secondary",
+   "draws": "256",
+   "q": [
+    "1.293",
+    "1.257",
+    "1.330"
+   ],
+   "paper": null,
+   "bound_violations": "0",
+   "decision": "secondary",
+   "claim_ids": [
+    "C8"
+   ],
+   "evidence": "results/primary-1-a1/analysis.json#/cells/4"
+  },
+  {
+   "id": "decaying-mu-0.001",
+   "index": 5,
+   "spectrum": "decaying",
+   "mu": "0.001",
+   "role": "secondary",
+   "draws": "256",
+   "q": [
+    "1.109",
+    "1.081",
+    "1.136"
+   ],
+   "paper": null,
+   "bound_violations": "0",
+   "decision": "secondary",
+   "claim_ids": [
+    "C8"
+   ],
+   "evidence": "results/primary-1-a1/analysis.json#/cells/5"
+  }
+ ],
+ "data_sha256": "ec8e33fd9055907bd2861ab5dbcd8845ee7d3c72999eecac74067cce18ffdbef"
+}

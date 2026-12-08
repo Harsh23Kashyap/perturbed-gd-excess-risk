@@ -1,0 +1,32 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/launch.py primary-1",
+ "started": "2026-12-05T15:07:35Z",
+ "finished": "2026-12-05T15:10:15Z",
+ "exit_code": 1,
+ "failure_kept": {
+  "what": "runner step exited 0 and wrote all 24 of 24 cells; analysis step exited 1 (TypeError: numpy int64 not JSON serializable in bound_violations); partial results/primary-1/analysis.json kept",
+  "log": "results/primary-1-launch.log"
+ },
+ "amendment": {
+  "file": "AMENDMENT-1.md",
+  "seal": "results/freeze-amendment-1.json",
+  "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/launch_a1.py",
+  "started": "2026-12-05T15:10:59Z",
+  "finished": "2026-12-05T15:11:29Z",
+  "exit_code": 0,
+  "log": "results/primary-1-a1-launch.log"
+ },
+ "outputs": [
+  "results/primary-1/cells.json",
+  "results/primary-1/progress.jsonl",
+  "results/primary-1/analysis.json",
+  "results/primary-1-a1/analysis.json"
+ ],
+ "receipts": 3,
+ "primary_result": {
+  "overall": "supported",
+  "cells_supported": "4 of 4",
+  "source": "results/primary-1-a1/analysis.json"
+ }
+}

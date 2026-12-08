@@ -1,0 +1,19 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T20:35:58+0530",
+ "files": {
+  "PROTOCOL.md": "be6f5dba37610a59d91b86f4cba0f694702cbe4eddc2c5ba2a6e08df03d1356f",
+  "environment/pyproject.toml": "66a2b3bc9f3a734adcad54963f877dfac4cb1f820d0a0b58a477f934fe1aff07",
+  "environment/requirements.lock.txt": "8b8b339d84568308aaf41507d4df58967fe9542f32e5de17806fc5b909b59201",
+  "environment/uv.lock": "17542401d80b28981851b467d30d4a4cef881895503d42ab117441895db5a20d",
+  "scripts/analyze.py": "6456c7b98ea75ab83c69510efd1af733668200817ea8a0dfd6c6e026eee6e4dc",
+  "scripts/launch.py": "512840c6231311e1e2dc8c28da9e2b2f714bb9b4eaf261f9737f244eb6a0e568",
+  "scripts/run_primary.py": "50aa5f7d05f7111249b9acd2a56708c495365995f134838fb4b327521410e905",
+  "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/certificate.py": "bdd2362dfbc6b42ebd5b770cadf0e3f26f6e549707dea780fe7437b0fbfa4bbc",
+  "src/mechanism.py": "22bc2f989360b171656214877264b13dd52ab352954f93327d206850e3d8d7bf",
+  "tests/test_certificate.py": "817cfe722885f70103708573a8ee93d7cb34a7d2a01eefe25b0bb7bc0cd66867",
+  "tests/test_mechanism.py": "7987cd915c5093900ea13f69e75dc90b86782e8f6612222f55bd94384f673a09",
+  "tests/test_runner.py": "b03ea7d723db41fdeada80476a7391b2edc2493a4fc7383723c572c8cee6c7aa"
+ }
+}

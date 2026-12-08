@@ -1,0 +1,45 @@
+{
+  "paper": {
+    "title": "Differential Privacy of Gradient Descent on Perturbed Objectives",
+    "version": "arXiv 2610.02716v1",
+    "url": "https://arxiv.org/abs/2610.02716v1",
+    "pdf_sha256": "72c52a2af42c189721652d026a995b45d8fda6e5bc21341438d0b1f5679425f8"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction (including Contributions)",
+    "3 Setup (3.1 Notation and assumptions, 3.2 The mechanism)",
+    "4.1 Privacy (Theorem 4.1, Remarks 4.2 and 4.3)",
+    "4.2 The map is a diffeomorphism (Corollary 4.4, proof sketches, Remarks 4.5 and 4.6)",
+    "4.3 Utility (Theorem 4.7, Example 4.8 with its certificate table, Theorems 4.9 and 4.10, Corollaries 4.11 and 4.13, Remark 4.12)",
+    "5 Discussion (5.1 three approaches table, 5.2 role of GLM structure, 5.3 computational cost)",
+    "Appendix D Utility (D.1 to D.4, full proof of Theorem 4.10)"
+  ],
+  "pages_total": 50,
+  "pages_read": 18,
+  "pages_skimmed": 32,
+  "pages_read_list": "1-3, 5-15, 43-46",
+  "pages_skimmed_list": "4 (related work), 16-17 (references), 18-42 (Appendices A to C: diffeomorphism, GLM structure, privacy proofs), 47-50 (Appendix E external results)",
+  "figures_total": 0,
+  "tables_total": 2,
+  "figures_inspected": [
+    "Table in Example 4.8 (certificate comparison: Theorem 4.1 at N = 1319 and N = 1500, Theorem C.13 at N = 519), read from LaTeX source and PDF text",
+    "Table in Section 5.1 (comparison of three composition-free privacy approaches), read from LaTeX source"
+  ],
+  "code": {
+    "repo": "none released",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "Appendices A to C (pages 18-42)", "reason": "Privacy and diffeomorphism proofs; skimmed at express depth. Nothing is claimed from them."},
+    {"path": "Appendix E (pages 47-50)", "reason": "Restated external results; skimmed."}
+  ],
+  "open_questions": [
+    "How tight is Theorem 4.10 in practice: does the Monte Carlo mean of F(w_N) - F(w*) sit near d sigma^2 / (2 mu) or far below it, given that Remark D.3 gives the leading term (sigma^2 / 2) tr(H^-1) for a quadratic model?",
+    "Does the measured finite-N gap decay at rate rho^N = (1 - eta mu)^N as E_opt(N) predicts, or faster?",
+    "Do the Example 4.8 values (N >= 1319, delta(1) = 5.16e-8, epsilon_0 = 0.0200 + 2.5e-5) recompute exactly from the stated constants?"
+  ]
+}

@@ -1,0 +1,128 @@
+run_exit=0
+{
+ "cells": [
+  {
+   "role": "primary",
+   "decay": 0.0,
+   "mu": 0.01,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.041544204482728,
+    1.0180982726660355,
+    1.0651771698892105
+   ],
+   "measured_over_paper_term": [
+    0.6978565867948248,
+    0.6821459401397505,
+    0.7136939951017585
+   ],
+   "per_draw_corr_with_quadratic": 0.9998905972340913,
+   "max_gd_newton_gap": 4.0653012017562e-11,
+   "bound_violations": 0,
+   "decision": "supported"
+  },
+  {
+   "role": "primary",
+   "decay": 0.0,
+   "mu": 0.1,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.028088068409653,
+    1.005056111599121,
+    1.0512783914967958
+   ],
+   "measured_over_paper_term": [
+    0.9791908315106764,
+    0.9572543056595816,
+    1.0012782190167742
+   ],
+   "per_draw_corr_with_quadratic": 0.9999999986941,
+   "max_gd_newton_gap": 3.3572756536707574e-13,
+   "bound_violations": 0,
+   "decision": "supported"
+  },
+  {
+   "role": "primary",
+   "decay": 1.0,
+   "mu": 0.01,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.0209156774128456,
+    0.9980206395394084,
+    1.044338987585915
+   ],
+   "measured_over_paper_term": [
+    0.8805052577920924,
+    0.860773597231403,
+    0.900710432025002
+   ],
+   "per_draw_corr_with_quadratic": 0.9999798671110741,
+   "max_gd_newton_gap": 1.2066839827109974e-11,
+   "bound_violations": 0,
+   "decision": "supported"
+  },
+  {
+   "role": "primary",
+   "decay": 1.0,
+   "mu": 0.1,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.0249385730039773,
+    1.0024331750256998,
+    1.0481086319765696
+   ],
+   "measured_over_paper_term": [
+    0.9905823783467654,
+    0.9688307117355759,
+    1.0129748530348328
+   ],
+   "per_draw_corr_with_quadratic": 0.9999999377558583,
+   "max_gd_newton_gap": 5.8099169503770855e-12,
+   "bound_violations": 0,
+   "decision": "supported"
+  },
+  {
+   "role": "secondary",
+   "decay": 0.0,
+   "mu": 0.001,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.2933786954310773,
+    1.2573344124178814,
+    1.3295571856592516
+   ],
+   "measured_over_paper_term": [
+    0.22752206702597222,
+    0.22117910290597023,
+    0.23388151161779816
+   ],
+   "per_draw_corr_with_quadratic": 0.9799697715007909,
+   "max_gd_newton_gap": 2.5089056396832383e-10,
+   "bound_violations": 0,
+   "decision": "secondary"
+  },
+  {
+   "role": "secondary",
+   "decay": 1.0,
+   "mu": 0.001,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.1087083211881195,
+    1.0813802959384167,
+    1.136338639221013
+   ],
+   "measured_over_paper_term": [
+    0.6669673186011513,
+    0.6505415717023062,
+    0.6835967769610283
+   ],
+   "per_draw_corr_with_quadratic": 0.9952791126477208,
+   "max_gd_newton_gap": 2.0577210945822632e-10,
+   "bound_violations": 0,
+   "decision": "secondary"
+  }
+ ],
+ "overall": "supported"
+}
+analyze_exit=0
+2026-12-05T15:20:56Z

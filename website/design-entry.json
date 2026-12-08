@@ -1,0 +1,9 @@
+{
+ "slug": "perturbed-gd-excess-risk",
+ "institution": "Johns Hopkins University",
+ "area": "differential privacy: excess risk of gradient descent on a perturbed objective",
+ "accent": "#c000b8",
+ "type_pairing": "Iowan Old Style headings and text / Gill Sans labels / Menlo figures",
+ "archetype": "printer's proof split: the paper's printed bound on the left, our magenta proof marks on the right",
+ "signature": "magenta proof bracket spanning the gap between the paper's term d sigma^2/(2 mu) and the measured excess risk"
+}

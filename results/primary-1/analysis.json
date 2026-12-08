@@ -1,0 +1,20 @@
+{
+ "cells": [
+  {
+   "role": "primary",
+   "decay": 0.0,
+   "mu": 0.01,
+   "draws": 256,
+   "measured_over_quadratic": [
+    1.041544204482728,
+    1.0180982726660355,
+    1.0651771698892105
+   ],
+   "measured_over_paper_term": [
+    0.6978565867948248,
+    0.6821459401397505,
+    0.7136939951017585
+   ],
+   "per_draw_corr_with_quadratic": 0.9998905972340913,
+   "max_gd_newton_gap": 4.0653012017562e-11,
+   "bound_violations": 

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["perturbed-gd-prefs"],
+  "steps": [
+    {"name": "select decaying spectrum mu 0.001", "actions": [{"click": "[data-case='decaying-mu-0.001']"}], "expect": [{"text": ["#case-detail", "1\\.109 \\[1\\.081, 1\\.136\\]"]}, {"text": ["#case-detail", "not part of the sealed control"]}]},
+    {"name": "compare with isotropic mu 0.1", "actions": [{"select": ["#compare", "isotropic-mu-0.1"]}], "expect": [{"text": ["#compare-detail", "0\\.979 \\[0\\.957, 1\\.001\\]"]}]},
+    {"name": "keyboard moves the selected setting", "actions": [{"focus": "[data-case='decaying-mu-0.001']"}, {"press": "ArrowUp"}], "expect": [{"text": ["#case-detail", "Isotropic features, μ = 0\\.001"]}]},
+    {"name": "open the chart table", "actions": [{"click": "#chart-h ~ details summary"}], "expect": [{"visible": "#chart-table"}, {"count": ["#chart-table tbody tr", 6]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "[data-case='isotropic-mu-0.01']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

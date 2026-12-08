@@ -1,0 +1,28 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv, uv.lock), no rebuild; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1; new run directory",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3 -m prt heavy -- ./environment/.venv/bin/python -B ./scripts/run_primary.py ./results/rerun-1",
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3 -m prt heavy -- ./environment/.venv/bin/python -B ./scripts/analyze_a1.py ./results/rerun-1 ./results/rerun-1-a1"
+ ],
+ "compared": [
+  "cells[*].{role,decay,mu,N,data_seed} exact",
+  "cells[*].{excess,quad_draw,quad_mean,paper_term,paper_bound,lambda_min_H,sigma,eta} 1e-6 rel",
+  "cells[*].max_gd_newton_gap below 1e-6 in both",
+  "analysis.cells[*].measured_over_quadratic[0..2] 1e-6 rel",
+  "analysis.cells[*].measured_over_paper_term[0..2] 1e-6 rel",
+  "analysis.cells[*].{decision,draws,bound_violations} exact",
+  "analysis.overall exact"
+ ],
+ "excluded_fields": [
+  "progress.jsonl seconds",
+  "max_gd_newton_gap exact value (rounding noise, checked against 1e-6)"
+ ],
+ "tolerances": {
+  "Q point": "1e-6 relative (PROTOCOL.md)",
+  "decision": "exact (PROTOCOL.md)",
+  "raw fields and intervals": "1e-6 relative (stricter than protocol)"
+ },
+ "matched": true,
+ "differences": []
+}

@@ -1,0 +1,26 @@
+analyze failed: Traceback (most recent call last):
+  File "./scripts/analyze.py", line 55, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "./scripts/analyze.py", line 50, in main
+    json.dump({"cells": out, "overall": overall}, f, indent=1)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/encoder.py", line 435, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/encoder.py", line 328, in _iterencode_list
+    yield from chunks
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/encoder.py", line 442, in _iterencode
+    o = _default(o)
+  File "~/.local/share/uv/python/cpython-3.13.14-macos-aarch64-none/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+
+exit=1

@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/perturbed-gd-comparison-isotropic-mu-0.01-vs-decaying-mu-0.01.json"
+exit 0
+export check PASS
+

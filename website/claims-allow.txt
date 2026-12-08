@@ -1,0 +1,11 @@
+# Structural numbers shown on the page that are not measurements
+# arXiv identifier of the paper
+2610.02716
+# the 2 in the formula d sigma^2/(2 mu), the 1 in "a little above 1"
+2
+1
+# 95 percent bootstrap interval level
+95
+# 6 settings = 2 spectra x 3 values of mu
+6
+2610

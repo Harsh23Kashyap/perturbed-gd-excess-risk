@@ -1,0 +1,124 @@
+{
+ "pairs": [
+  {
+   "name": "light body text",
+   "fg": "#23211c",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text",
+   "fg": "#5a564c",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on panel",
+   "fg": "#5a564c",
+   "bg": "#f3f0e7",
+   "kind": "text"
+  },
+  {
+   "name": "light body text on panel",
+   "fg": "#23211c",
+   "bg": "#f3f0e7",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text",
+   "fg": "#c000b8",
+   "bg": "#fbfaf6",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on panel",
+   "fg": "#c000b8",
+   "bg": "#f3f0e7",
+   "kind": "text"
+  },
+  {
+   "name": "light accent marks on band",
+   "fg": "#c000b8",
+   "bg": "#f1e3ef",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink marks on band",
+   "fg": "#23211c",
+   "bg": "#f1e3ef",
+   "kind": "ui"
+  },
+  {
+   "name": "light primary button text",
+   "fg": "#fbfaf6",
+   "bg": "#23211c",
+   "kind": "text"
+  },
+  {
+   "name": "light control border",
+   "fg": "#5a564c",
+   "bg": "#fbfaf6",
+   "kind": "ui"
+  },
+  {
+   "name": "dark body text",
+   "fg": "#ece8de",
+   "bg": "#1a1917",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text",
+   "fg": "#b4ae9f",
+   "bg": "#1a1917",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on panel",
+   "fg": "#b4ae9f",
+   "bg": "#24221f",
+   "kind": "text"
+  },
+  {
+   "name": "dark body text on panel",
+   "fg": "#ece8de",
+   "bg": "#24221f",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text",
+   "fg": "#f07ae9",
+   "bg": "#1a1917",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on panel",
+   "fg": "#f07ae9",
+   "bg": "#24221f",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent marks on band",
+   "fg": "#f07ae9",
+   "bg": "#3a2638",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink marks on band",
+   "fg": "#ece8de",
+   "bg": "#3a2638",
+   "kind": "ui"
+  },
+  {
+   "name": "dark primary button text",
+   "fg": "#1a1917",
+   "bg": "#ece8de",
+   "kind": "text"
+  },
+  {
+   "name": "dark control border",
+   "fg": "#b4ae9f",
+   "bg": "#1a1917",
+   "kind": "ui"
+  }
+ ]
+}

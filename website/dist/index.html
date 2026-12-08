@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>What the noise costs: gradient descent on a perturbed objective</title>
+  <meta name="description" content="An independent check of the excess-risk term in Watkins and Arora, Differential Privacy of Gradient Descent on Perturbed Objectives, against measured runs.">
+  <script type="module" crossorigin src="/perturbed-gd-excess-risk/assets/main-BRJVKeGL.js"></script>
+  <link rel="stylesheet" crossorigin href="/perturbed-gd-excess-risk/assets/main-FxRZ-bto.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <header class="proof">
+        <div class="proof-print">
+          <p class="kicker">An independent study of one privacy paper</p>
+          <h1>How much does the privacy noise cost gradient descent?</h1>
+          <p class="lede">Watkins and Arora add one random linear term, z, to the training objective and run plain gradient descent on it. Their Theorem 4.10 bounds the excess training loss caused by that noise by a term the paper writes as <span class="formula">d&nbsp;&sigma;&sup2;&nbsp;/&nbsp;(2&mu;)</span>: dimension times noise variance, over twice the regularization strength.</p>
+          <p>We asked whether that term describes the cost you actually measure, or only bounds it.</p>
+        </div>
+        <div class="proof-marks" aria-labelledby="finding-h">
+          <h2 id="finding-h">Measured on logistic regression, n&nbsp;=&nbsp;2000, d&nbsp;=&nbsp;50</h2>
+          <p class="finding">A second-order term, <span class="formula">&sigma;&sup2;&nbsp;tr((H*)<sup>&minus;1</sup>)&nbsp;/&nbsp;2</span>, matched the measured excess risk in <strong>4 of 4</strong> primary settings, 256 noise draws each.</p>
+          <p class="control"><span class="bracket" aria-hidden="true"></span>Control at &mu;&nbsp;=&nbsp;0.01: measured cost was <strong>0.698</strong> of the paper's term on isotropic features and <strong>0.881</strong> on a decaying spectrum. The bound held: 0 of 24 datasets exceeded it.</p>
+          <p class="saved">Saved example below: isotropic features, &mu;&nbsp;=&nbsp;0.01.</p>
+          <p><a class="button primary" href="#inspect-h">Inspect a case</a></p>
+        </div>
+      </header>
+
+      <section aria-labelledby="inspect-h" class="inspector">
+        <h2 id="inspect-h">Inspect one setting and compare it with another</h2>
+        <p class="note">Each setting is one feature spectrum and one regularization strength &mu;, with 4 datasets of 64 noise draws. Pick one, read its evidence, then pick a second to compare and export the pair.</p>
+        <div class="inspect-grid">
+          <fieldset class="cases">
+            <legend>Setting</legend>
+            <div id="case-list"></div>
+          </fieldset>
+          <div class="evidence" aria-live="polite">
+            <div class="compare-row">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+            </div>
+            <div class="side-by-side">
+              <div id="case-detail"></div>
+              <div id="compare-detail"></div>
+            </div>
+            <div class="actions">
+              <button id="export" type="button" class="primary">Export this comparison (JSON)</button>
+              <button id="play" type="button">Step through the 6 settings</button>
+              <button id="pause" type="button" disabled>Pause</button>
+              <span id="playstate" class="muted">stopped</span>
+            </div>
+            <p class="muted small">The export carries the data hash and claim ids. <code>website/tools/check_export.py</code> in the study repository checks it against the published data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="chart-h">
+        <h2 id="chart-h">Measured over predicted, all 6 settings, 256 draws each</h2>
+        <p class="note">Magenta: measured over the second-order term, with a 95 percent bootstrap interval. Ink ring: measured over the paper's term, shown for the 4 primary settings only. Shaded: the pre-stated acceptance band.</p>
+        <div class="scroll-region" role="region" aria-label="Chart of measured over predicted ratios" tabindex="0">
+          <div id="chart"></div>
+        </div>
+        <details>
+          <summary>Chart values as a table</summary>
+          <div class="scroll-region" role="region" aria-label="Chart values table" tabindex="0"><table id="chart-table"></table></div>
+        </details>
+      </section>
+
+      <section aria-labelledby="paper-h" class="halves">
+        <h2 id="paper-h">The paper, and what we reproduced</h2>
+        <details>
+          <summary>What the paper set out to do</summary>
+          <p>Watkins and Arora (arXiv 2610.02716) study a private training recipe: draw a noise vector z once, add the linear term &lang;z,&nbsp;w&rang; to a regularized objective, and run ordinary gradient descent from zero. They prove a privacy certificate for the iterate after a finite number of steps, without composing a privacy cost per step, and an excess-risk bound for the same iterate (Theorem 4.10).</p>
+        </details>
+        <details>
+          <summary>Its method in plain terms</summary>
+          <p>Because z enters once and the objective is strongly convex, gradient descent converges to the minimizer of the perturbed objective. The privacy argument compares where that point lands for two neighbouring datasets. The utility argument bounds how much training loss the shift costs, using the regularization strength &mu; as a floor on the curvature, which gives the term d&nbsp;&sigma;&sup2;&nbsp;/&nbsp;(2&mu;) plus an optimization error that shrinks geometrically with steps.</p>
+        </details>
+        <details>
+          <summary>What we reproduced, and how close we came</summary>
+          <p>The paper has no experiments; its one numerical illustration is Example 4.8. Our separate numpy recomputation of that closed form matched 7 of 7 printed numbers to the digits printed, including the iteration threshold N&nbsp;&ge;&nbsp;1319 and &delta;(1)&nbsp;=&nbsp;5.16e-8. The Theorem C.13 certificate row was not recomputed.</p>
+        </details>
+      </section>
+
+      <section aria-labelledby="ours-h" class="halves">
+        <h2 id="ours-h">Our extension and its result</h2>
+        <details>
+          <summary>Hypothesis and setup</summary>
+          <p>If gradient descent reaches the perturbed minimizer, the cost should be close to z<sup>T</sup>(H*)<sup>&minus;1</sup>z&nbsp;/&nbsp;2, whose mean is &sigma;&sup2;&nbsp;tr((H*)<sup>&minus;1</sup>)&nbsp;/&nbsp;2, with H* the Hessian at the clean optimum. The paper's term replaces H* by &mu;I, so it should be loose when the data curvature sits well above &mu;. Setup: regularized logistic regression, n&nbsp;=&nbsp;2000, d&nbsp;=&nbsp;50, 4 datasets x 64 noise draws per setting. The protocol and the decision rule were sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Primary settings, &mu; = 0.1 and 0.01: the second-order term matched</summary>
+          <p>Measured over the second-order term (Q), isotropic: 1.028 [1.005, 1.051] at &mu;&nbsp;=&nbsp;0.1 and 1.042 [1.018, 1.065] at &mu;&nbsp;=&nbsp;0.01. Decaying spectrum: 1.025 [1.002, 1.048] at &mu;&nbsp;=&nbsp;0.1 and 1.021 [0.998, 1.044] at &mu;&nbsp;=&nbsp;0.01. Per-draw correlation with z<sup>T</sup>(H*)<sup>&minus;1</sup>z&nbsp;/&nbsp;2 was at least 0.9999, and gradient descent ended within 4.1e-11 of the Newton solution. The point estimates sit a little above 1 in all 4 settings; this study does not explain that offset.</p>
+        </details>
+        <details>
+          <summary>Primary settings: the paper's term as a control</summary>
+          <p>At &mu;&nbsp;=&nbsp;0.01 the measured cost was 0.698 [0.682, 0.714] of the paper's term on isotropic features and 0.881 [0.861, 0.901] on the decaying spectrum. At &mu;&nbsp;=&nbsp;0.1 the term was close to tight: 0.979 [0.957, 1.001] and 0.991 [0.969, 1.013]. 0 of 24 datasets had a mean above the full Theorem 4.10 bound, so this agrees with the paper: the term is an upper bound.</p>
+        </details>
+        <details>
+          <summary>Secondary settings, &mu; = 0.001: the second-order term departs</summary>
+          <p>Q&nbsp;=&nbsp;1.293 [1.257, 1.330] on isotropic features and 1.109 [1.081, 1.136] on the decaying spectrum. These settings were moved to secondary before the seal, after a development look.</p>
+        </details>
+      </section>
+
+      <section aria-labelledby="checks-h">
+        <h2 id="checks-h">Methods, checks and limits</h2>
+        <details>
+          <summary>How the numbers were checked</summary>
+          <p>A separate validator recomputed every decision from the raw per-draw values and passed 54 of 54 checks; it rejected 8 of 8 deliberately corrupted inputs. A clean rerun reproduced every raw value, interval and decision with 0 differences at 1e-6 relative.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>One model family, one n and one d, 4 datasets per setting. Other losses and sizes are not covered.</li>
+            <li>H* is computed from the clean data. A private analyst cannot see it, so the second-order term is a description of the cost, not a release rule.</li>
+            <li>Excess risk is measured on the training objective; no privacy accounting was run.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Austin Watkins and Raman Arora, Differential Privacy of Gradient Descent on Perturbed Objectives, arXiv 2610.02716, arXiv non-exclusive distribution license. <a href="https://arxiv.org/abs/2610.02716v1">arxiv.org/abs/2610.02716v1</a></li>
+            <li>Data: synthetic, generated locally; no third-party data.</li>
+            <li>Code: our own numpy implementation; no upstream code was released or used.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Differential Privacy of Gradient Descent on Perturbed Objectives (Watkins and Arora); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/perturbed-gd-excess-risk">Source and supplied research evidence</a></p></body>
+</html>
