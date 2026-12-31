@@ -78,11 +78,11 @@
       <section aria-labelledby="paper-h" class="halves">
         <h2 id="paper-h">The paper, and what we reproduced</h2>
         <details>
-          <summary>What the paper set out to do</summary>
+          <summary>What loss the paper predicts from objective noise</summary>
           <p>Watkins and Arora (arXiv 2610.02716) study a private training recipe: draw a noise vector z once, add the linear term &lang;z,&nbsp;w&rang; to a regularized objective, and run ordinary gradient descent from zero. They prove a privacy certificate for the iterate after a finite number of steps, without composing a privacy cost per step, and an excess-risk bound for the same iterate (Theorem 4.10).</p>
         </details>
         <details>
-          <summary>Its method in plain terms</summary>
+          <summary>How the loss term depends on curvature</summary>
           <p>Because z enters once and the objective is strongly convex, gradient descent converges to the minimizer of the perturbed objective. The privacy argument compares where that point lands for two neighbouring datasets. The utility argument bounds how much training loss the shift costs, using the regularization strength &mu; as a floor on the curvature, which gives the term d&nbsp;&sigma;&sup2;&nbsp;/&nbsp;(2&mu;) plus an optimization error that shrinks geometrically with steps.</p>
         </details>
         <details>
