@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>What the noise costs: gradient descent on a perturbed objective</title>
   <meta name="description" content="An independent check of the excess-risk term in Watkins and Arora, Differential Privacy of Gradient Descent on Perturbed Objectives, against measured runs.">
@@ -12,17 +11,18 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <p>Couldn’t load the saved results. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app">
       <header class="proof">
         <div class="proof-print">
           <p class="kicker">An independent study of one privacy paper</p>
-          <h1>How much does the privacy noise cost gradient descent?</h1>
+          <h1>How much extra loss does privacy noise add to gradient descent?</h1>
+      <p><strong>The second-order prediction matched the measured risk in all four primary settings of the synthetic logistic-regression experiment.</strong></p>
           <p class="lede">Watkins and Arora add one random linear term, z, to the training objective and run plain gradient descent on it. Their Theorem 4.10 bounds the excess training loss caused by that noise by a term the paper writes as <span class="formula">d&nbsp;&sigma;&sup2;&nbsp;/&nbsp;(2&mu;)</span>: dimension times noise variance, over twice the regularization strength.</p>
           <p>We asked whether that term describes the cost you actually measure, or only bounds it.</p>
         </div>
@@ -140,5 +140,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of Differential Privacy of Gradient Descent on Perturbed Objectives (Watkins and Arora); not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/perturbed-gd-excess-risk">Source and supplied research evidence</a></p></body>
+</body>
 </html>

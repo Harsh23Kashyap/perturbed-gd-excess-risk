@@ -1,5 +1,7 @@
 # Perturbed-objective GD: measured excess risk against the d sigma^2/(2 mu) term
 
+[Open the interactive study](https://harsh23kashyap.github.io/perturbed-gd-excess-risk/)
+
 An independent local study of Watkins and Arora, "Differential Privacy of Gradient Descent on Perturbed Objectives" (arXiv 2610.02716v1). The paper bounds the excess empirical risk of gradient descent on a randomly perturbed objective (Theorem 4.10); the bound's perturbation term is d sigma^2/(2 mu).
 
 ## Question
