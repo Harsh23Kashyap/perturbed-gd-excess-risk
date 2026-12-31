@@ -24,7 +24,7 @@
           <p class="lede">Watkins and Arora add one random linear term, z, to the training objective and run plain gradient descent on it. Their Theorem 4.10 bounds the excess training loss caused by that noise by a term the paper writes as <span class="formula">d&nbsp;&sigma;&sup2;&nbsp;/&nbsp;(2&mu;)</span>: dimension times noise variance, over twice the regularization strength.</p>
           <p>We asked whether that term describes the cost you actually measure, or only bounds it.</p>
         </div>
-        <div class="proof-marks" aria-labelledby="finding-h">
+        <div class="proof-marks" role="group" aria-labelledby="finding-h">
           <h2 id="finding-h">Measured on logistic regression, n&nbsp;=&nbsp;2000, d&nbsp;=&nbsp;50</h2>
           <p class="finding">A second-order term, <span class="formula">&sigma;&sup2;&nbsp;tr((H*)<sup>&minus;1</sup>)&nbsp;/&nbsp;2</span>, matched the measured excess risk in <strong>4 of 4</strong> primary settings, 256 noise draws each.</p>
           <p class="control"><span class="bracket" aria-hidden="true"></span>Control at &mu;&nbsp;=&nbsp;0.01: measured cost was <strong>0.698</strong> of the paper's term on isotropic features and <strong>0.881</strong> on a decaying spectrum. The bound held: 0 of 24 datasets exceeded it.</p>
