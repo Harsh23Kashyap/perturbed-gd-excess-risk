@@ -8,6 +8,7 @@
   <meta name="description" content="An independent check of the excess-risk term in Watkins and Arora, Differential Privacy of Gradient Descent on Perturbed Objectives, against measured runs.">
   <script type="module" crossorigin src="/perturbed-gd-excess-risk/assets/main-BRJVKeGL.js"></script>
   <link rel="stylesheet" crossorigin href="/perturbed-gd-excess-risk/assets/main-FxRZ-bto.css">
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +23,7 @@
         <div class="proof-print">
           <p class="kicker">An independent study of one privacy paper</p>
           <h1>How much extra loss does privacy noise add to gradient descent?</h1>
+          <p><a class="button primary opening-jump" href="#inspect-h">Inspect a case</a></p>
       <p><strong>The second-order prediction matched the measured risk in all four primary settings of the synthetic logistic-regression experiment.</strong></p>
           <p class="lede">Watkins and Arora add one random linear term, z, to the training objective and run plain gradient descent on it. Their Theorem 4.10 bounds the excess training loss caused by that noise by a term the paper writes as <span class="formula">d&nbsp;&sigma;&sup2;&nbsp;/&nbsp;(2&mu;)</span>: dimension times noise variance, over twice the regularization strength.</p>
           <p>We asked whether that term describes the cost you actually measure, or only bounds it.</p>
@@ -31,12 +33,11 @@
           <p class="finding">A second-order term, <span class="formula">&sigma;&sup2;&nbsp;tr((H*)<sup>&minus;1</sup>)&nbsp;/&nbsp;2</span>, matched the measured excess risk in <strong>4 of 4</strong> primary settings, 256 noise draws each.</p>
           <p class="control"><span class="bracket" aria-hidden="true"></span>Control at &mu;&nbsp;=&nbsp;0.01: measured cost was <strong>0.698</strong> of the paper's term on isotropic features and <strong>0.881</strong> on a decaying spectrum. The bound held: 0 of 24 datasets exceeded it.</p>
           <p class="saved">Saved example below: isotropic features, &mu;&nbsp;=&nbsp;0.01.</p>
-          <p><a class="button primary" href="#inspect-h">Inspect a case</a></p>
         </div>
       </header>
 
       <section aria-labelledby="inspect-h" class="inspector">
-        <h2 id="inspect-h">Inspect one setting and compare it with another</h2>
+        <h2 id="inspect-h" tabindex="-1">Inspect one setting and compare it with another</h2>
         <p class="note">Each setting is one feature spectrum and one regularization strength &mu;, with 4 datasets of 64 noise draws. Pick one, read its evidence, then pick a second to compare and export the pair.</p>
         <div class="inspect-grid">
           <fieldset class="cases">
